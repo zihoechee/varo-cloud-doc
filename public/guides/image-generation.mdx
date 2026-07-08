@@ -1,0 +1,64 @@
+---
+title: Image Generation
+description: Generate images from text or edit existing images
+---
+
+## Text-to-Image
+
+Generate an image from a text prompt. Image generation is synchronous — you get the URL immediately.
+
+```bash
+curl -X POST https://api.varo.cloud/v1/images/generations \
+  -H "Authorization: Bearer sk_live_YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "seedream-5-0/text-to-image",
+    "prompt": "A hyperrealistic portrait of an astronaut on Mars",
+    "size": "1920x1920"
+  }'
+```
+
+**Response:**
+```json
+{
+  "created": 1783300000,
+  "data": [
+    { "url": "https://cdn.varo.cloud/..." }
+  ]
+}
+```
+
+## Image-to-Image
+
+Edit or transform an existing image using a text prompt.
+
+```bash
+curl -X POST https://api.varo.cloud/v1/images/generations \
+  -H "Authorization: Bearer sk_live_YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "seedream-5-0/image-to-image",
+    "prompt": "Make it look like a watercolor painting",
+    "image_url": "https://example.com/photo.jpg",
+    "size": "1920x1920"
+  }'
+```
+
+## Parameters
+
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `model` | string | required | Model slug + capability, e.g. `seedream-5-0/text-to-image` |
+| `prompt` | string | required | Text description |
+| `size` | string | `1920x1920` | Output dimensions (minimum 1920×1920) |
+| `n` | integer | `1` | Number of images to generate |
+| `image_url` | string | — | Source image for image-to-image |
+| `seed` | integer | — | Seed for reproducibility |
+
+## Choosing a Model
+
+| Model | Quality | Price |
+|---|---|---|
+| `seedream-5-0` | Best | $0.05/image |
+| `seedream-4-5` | High | $0.04/image |
+| `seedream-4-0` | Standard | $0.03/image |

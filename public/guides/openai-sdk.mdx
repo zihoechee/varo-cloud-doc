@@ -1,0 +1,83 @@
+---
+title: Using the OpenAI SDK
+description: Use the OpenAI Python or JavaScript SDK with Varo Cloud
+---
+
+Varo's API is OpenAI-compatible. You can use the official OpenAI SDK by pointing `base_url` at Varo — no other changes needed.
+
+## Python
+
+```bash
+pip install openai
+```
+
+```python
+from openai import OpenAI
+import time
+
+client = OpenAI(
+    base_url="https://api.varo.cloud/v1",
+    api_key="sk_live_YOUR_KEY"
+)
+
+# List available models
+models = client.models.list()
+for model in models.data:
+    print(model.id)
+```
+
+## JavaScript / TypeScript
+
+```bash
+npm install openai
+```
+
+```typescript
+import OpenAI from "openai";
+
+const client = new OpenAI({
+  baseURL: "https://api.varo.cloud/v1",
+  apiKey: "sk_live_YOUR_KEY",
+});
+```
+
+## Video Generation via SDK
+
+The OpenAI SDK doesn't have a built-in video generation method, but you can call the endpoint directly using the client's HTTP methods:
+
+```python
+import time
+
+# Create generation
+response = client.post("/videos/generations", body={
+    "model": "seedance-2.0/text-to-video",
+    "prompt": "A sunset over the ocean",
+    "duration": 5
+})
+task_id = response["id"]
+
+# Poll for result
+while True:
+    result = client.get(f"/videos/generations/{task_id}")
+    if result["status"] == "succeeded":
+        print("Video URL:", result["url"])
+        break
+    elif result["status"] == "failed":
+        print("Generation failed")
+        break
+    time.sleep(10)
+```
+
+## Image Generation via SDK
+
+Image generation uses the standard OpenAI images API:
+
+```python
+response = client.images.generate(
+    model="seedream-5-0/text-to-image",
+    prompt="A futuristic city skyline at night",
+    size="1920x1920",
+    n=1
+)
+print(response.data[0].url)
+```

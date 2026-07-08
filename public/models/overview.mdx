@@ -1,0 +1,62 @@
+---
+title: Models
+description: All available models on Varo Cloud
+---
+
+Varo supports video and image generation models from multiple providers. Use the model slug with a capability suffix when making requests: `{slug}/{capability}`.
+
+## Video Models
+
+<CardGroup cols={2}>
+  <Card title="Seedance 2.0" href="/models/video#seedance-20">
+    Hollywood-grade cinematic video up to 4K
+  </Card>
+  <Card title="Seedance 2.0 Fast" href="/models/video#seedance-20-fast">
+    Faster, lower-cost Seedance 2.0
+  </Card>
+  <Card title="Seedance 1.5 Pro" href="/models/video#seedance-15-pro">
+    Cinematic video with optional audio
+  </Card>
+  <Card title="Seedance 1.0 Pro" href="/models/video#seedance-10-pro">
+    Reliable video at 480p–1080p
+  </Card>
+  <Card title="Seedance 2.0 Mini" href="/models/video#seedance-20-mini">
+    Lightweight, fast generation
+  </Card>
+  <Card title="Wan2.1 T2V" href="/models/video#wan21-t2v">
+    Alibaba text-to-video
+  </Card>
+  <Card title="Wan2.1 I2V" href="/models/video#wan21-i2v">
+    Alibaba image-to-video
+  </Card>
+  <Card title="Kling V3 Pro" href="/models/video#kling-v3-pro">
+    Kling Video V3 Pro
+  </Card>
+</CardGroup>
+
+## Image Models
+
+<CardGroup cols={2}>
+  <Card title="Seedream 5.0" href="/models/image#seedream-50">
+    State-of-the-art image generation
+  </Card>
+  <Card title="Seedream 4.5" href="/models/image#seedream-45">
+    Improved quality over 4.0
+  </Card>
+  <Card title="Seedream 4.0" href="/models/image#seedream-40">
+    High-quality text-to-image
+  </Card>
+</CardGroup>
+
+## Model Slug Format
+
+All API requests use the format `{model-slug}/{capability}`:
+
+```
+seedance-2.0/text-to-video
+seedance-2.0/image-to-video
+seedream-5-0/text-to-image
+seedream-5-0/image-to-image
+```
+
+Use `GET /v1/models` to list all available model slugs programmatically.

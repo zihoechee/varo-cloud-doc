@@ -1,0 +1,35 @@
+---
+title: How It Works
+description: Understanding the Varo Cloud architecture
+---
+
+## Overview
+
+Varo Cloud gives you access to multiple AI video and image generation models through a single, consistent API. You pick a model, send a request, and get back a URL — no provider accounts or integration code required.
+
+```
+Your App
+   │
+   │  POST /v1/videos/generations
+   │  {"model": "wan2.1-t2v/text-to-video", ...}
+   ▼
+Varo Cloud API
+   │
+   ├── model = "wan2.1-t2v"   →  Alibaba Wan2.1
+   ├── model = "kling-v3-pro" →  Kling Video V3 Pro
+   ├── model = "seedance-2.0" →  Seedance 2.0
+   └── model = "seedream-5-0" →  Seedream 5.0
+          │
+          ▼
+   Output URL returned to your app
+```
+
+## Model Routing
+
+Each model slug maps to a specific underlying model. When you request `wan2.1-t2v/text-to-video`, Varo handles all the provider-specific details — you just get a consistent response regardless of which model you use.
+
+You never need to write provider-specific code or manage separate API accounts.
+
+## Output URLs
+
+Generated videos and images are returned as direct download URLs. URLs are persistent and can be used in your product immediately.

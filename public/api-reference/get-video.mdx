@@ -1,0 +1,72 @@
+---
+title: Get Video Generation
+description: GET /v1/videos/generations/{id}
+---
+
+Retrieves the status and result of a video generation task.
+
+**Authentication required.**
+
+## Request
+
+```bash
+GET https://api.varo.cloud/v1/videos/generations/{id}
+Authorization: Bearer sk_live_YOUR_KEY
+```
+
+### Path Parameters
+
+| Parameter | Description |
+|---|---|
+| `id` | Task ID returned by `POST /v1/videos/generations` |
+
+## Response
+
+### In progress
+
+```json
+{
+  "id": "task-abc123",
+  "object": "video.generation",
+  "status": "running",
+  "model": "seedance-2.0/text-to-video",
+  "created_at": 1783300000000
+}
+```
+
+### Succeeded
+
+```json
+{
+  "id": "task-abc123",
+  "object": "video.generation",
+  "status": "succeeded",
+  "model": "seedance-2.0/text-to-video",
+  "created_at": 1783300000000,
+  "url": "https://cdn.varo.cloud/..."
+}
+```
+
+### Failed
+
+```json
+{
+  "id": "task-abc123",
+  "object": "video.generation",
+  "status": "failed",
+  "error": { "message": "Generation failed" }
+}
+```
+
+## Status Values
+
+| Status | Description |
+|---|---|
+| `queued` | Waiting to start |
+| `running` | Generation in progress |
+| `succeeded` | Complete — `url` field available |
+| `failed` | Generation failed |
+
+## Polling
+
+Poll every 10–15 seconds. Most generations complete within 1–3 minutes. See [Async Tasks](/concepts/async-tasks) for a polling code example.

@@ -1,0 +1,69 @@
+---
+title: Async Tasks
+description: How video generation polling works
+---
+
+## Video Generation is Asynchronous
+
+Video generation takes time — typically 30 seconds to 3 minutes depending on the model and duration. When you create a video generation, Varo returns a task ID immediately and processes the video in the background.
+
+```
+POST /v1/videos/generations  →  { "id": "task-abc123", "status": "queued" }
+
+GET  /v1/videos/generations/task-abc123  →  { "status": "running" }
+GET  /v1/videos/generations/task-abc123  →  { "status": "succeeded", "url": "..." }
+```
+
+## Task Statuses
+
+| Status | Description |
+|---|---|
+| `queued` | Task created, waiting to be processed |
+| `running` | Generation in progress |
+| `succeeded` | Complete — `url` field contains the output |
+| `failed` | Generation failed |
+
+## Polling Example
+
+Poll every 10–15 seconds until `status` is `succeeded` or `failed`.
+
+<CodeGroup>
+```python Python
+import time
+import requests
+
+def wait_for_video(task_id, api_key):
+    while True:
+        resp = requests.get(
+            f"https://api.varo.cloud/v1/videos/generations/{task_id}",
+            headers={"Authorization": f"Bearer {api_key}"}
+        ).json()
+
+        if resp["status"] == "succeeded":
+            return resp["url"]
+        elif resp["status"] == "failed":
+            raise Exception("Generation failed")
+
+        time.sleep(10)
+```
+
+```javascript JavaScript
+async function waitForVideo(taskId, apiKey) {
+  while (true) {
+    const resp = await fetch(
+      `https://api.varo.cloud/v1/videos/generations/${taskId}`,
+      { headers: { Authorization: `Bearer ${apiKey}` } }
+    ).then(r => r.json());
+
+    if (resp.status === "succeeded") return resp.url;
+    if (resp.status === "failed") throw new Error("Generation failed");
+
+    await new Promise(r => setTimeout(r, 10000));
+  }
+}
+```
+</CodeGroup>
+
+## Image Generation is Synchronous
+
+Unlike video, image generation (`POST /v1/images/generations`) returns the result immediately — no polling needed.

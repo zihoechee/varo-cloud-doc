@@ -1,0 +1,45 @@
+---
+title: Credits
+description: How Varo Cloud billing and credits work
+---
+
+## Overview
+
+Varo uses a credit system. Credits are deducted when a generation starts and reconciled based on the actual output (e.g., video duration generated).
+
+## How Credits Are Calculated
+
+**Video generation** is billed per second of output video:
+
+```
+Credits = duration (seconds) × per_second_rate × resolution_multiplier
+```
+
+**Image generation** is billed per image:
+
+```
+Credits = per_image_rate
+```
+
+Each model has its own rate. See the [Models](/models/overview) page for pricing details.
+
+## Checking Your Balance
+
+```bash
+curl https://api.varo.cloud/api/credits \
+  -H "Authorization: Bearer sk_live_YOUR_KEY"
+```
+
+```json
+{
+  "credits": 1500.00
+}
+```
+
+## Topping Up
+
+Go to **Dashboard → Billing** to purchase credits via card or crypto.
+
+## Refunds
+
+If a generation fails before it starts, credits are automatically refunded. If a generation fails mid-way, the reconciled amount reflects actual usage.

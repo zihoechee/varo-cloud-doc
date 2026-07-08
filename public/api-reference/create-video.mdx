@@ -1,0 +1,66 @@
+---
+title: Create Video Generation
+description: POST /v1/videos/generations
+---
+
+Creates an asynchronous video generation task. Returns a task ID to poll for the result.
+
+**Authentication required.**
+
+## Request
+
+```bash
+POST https://api.varo.cloud/v1/videos/generations
+Authorization: Bearer sk_live_YOUR_KEY
+Content-Type: application/json
+```
+
+### Body Parameters
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `model` | string | Yes | Model slug + capability, e.g. `seedance-2.0/text-to-video` |
+| `prompt` | string | Yes | Text description of the video to generate |
+| `duration` | integer | No | Duration in seconds. Default: `5` |
+| `resolution` | string | No | `480p`, `720p`, or `1080p`. Default: `720p` |
+| `ratio` | string | No | Aspect ratio, e.g. `16:9`, `9:16`, `1:1`. Default: `16:9` |
+| `image_url` | string | No | Source image URL for image-to-video capabilities |
+
+### Example
+
+```json
+{
+  "model": "seedance-2.0/text-to-video",
+  "prompt": "A golden retriever running on a beach at sunset, cinematic",
+  "duration": 5,
+  "resolution": "1080p",
+  "ratio": "16:9"
+}
+```
+
+## Response
+
+```json
+{
+  "id": "task-abc123",
+  "object": "video.generation",
+  "status": "queued",
+  "model": "seedance-2.0/text-to-video",
+  "created_at": 1783300000000
+}
+```
+
+| Field | Description |
+|---|---|
+| `id` | Task ID to use when polling for the result |
+| `status` | `queued` — generation has been accepted |
+| `created_at` | Unix timestamp in milliseconds |
+
+## Errors
+
+| Status | Description |
+|---|---|
+| `400` | Unsupported model or invalid parameters |
+| `401` | Missing or invalid API key |
+| `402` | Insufficient credits |
+| `502` | Upstream provider error |

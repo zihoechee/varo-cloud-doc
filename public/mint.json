@@ -1,0 +1,72 @@
+{
+  "$schema": "https://mintlify.com/schema.json",
+  "name": "Varo Cloud",
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "favicon": "/favicon.svg",
+  "colors": {
+    "primary": "#6366F1",
+    "light": "#818CF8",
+    "dark": "#4F46E5"
+  },
+  "topbarLinks": [
+    {
+      "name": "Dashboard",
+      "url": "https://varo.cloud"
+    }
+  ],
+  "topbarCtaButton": {
+    "name": "Get API Key",
+    "url": "https://varo.cloud/dashboard/api-keys"
+  },
+  "tabs": [
+    {
+      "name": "API Reference",
+      "url": "api-reference"
+    }
+  ],
+  "anchors": [
+    {
+      "name": "Models",
+      "icon": "cube",
+      "url": "models"
+    },
+    {
+      "name": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/varo-cloud"
+    }
+  ],
+  "navigation": [
+    {
+      "group": "Get Started",
+      "pages": ["introduction", "quickstart", "authentication"]
+    },
+    {
+      "group": "Core Concepts",
+      "pages": ["concepts/how-it-works", "concepts/credits", "concepts/async-tasks"]
+    },
+    {
+      "group": "Guides",
+      "pages": ["guides/openai-sdk", "guides/video-generation", "guides/image-generation"]
+    },
+    {
+      "group": "Models",
+      "pages": ["models/overview", "models/video", "models/image"]
+    },
+    {
+      "group": "API Reference",
+      "pages": [
+        "api-reference/list-models",
+        "api-reference/create-video",
+        "api-reference/get-video",
+        "api-reference/create-image"
+      ]
+    }
+  ],
+  "footerSocials": {
+    "github": "https://github.com/varo-cloud"
+  }
+}

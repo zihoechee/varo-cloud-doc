@@ -1,0 +1,63 @@
+---
+title: Create Image Generation
+description: POST /v1/images/generations
+---
+
+Generates an image synchronously. Returns the image URL immediately — no polling needed.
+
+**Authentication required.**
+
+## Request
+
+```bash
+POST https://api.varo.cloud/v1/images/generations
+Authorization: Bearer sk_live_YOUR_KEY
+Content-Type: application/json
+```
+
+### Body Parameters
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `model` | string | Yes | Model slug + capability, e.g. `seedream-5-0/text-to-image` |
+| `prompt` | string | Yes | Text description of the image |
+| `size` | string | No | Output dimensions. Default: `1920x1920`. Minimum: `1920x1920` |
+| `n` | integer | No | Number of images. Default: `1` |
+| `image_url` | string | No | Source image for `image-to-image` capabilities |
+| `seed` | integer | No | Seed for reproducible results |
+
+### Example
+
+```json
+{
+  "model": "seedream-5-0/text-to-image",
+  "prompt": "A hyperrealistic portrait of an astronaut on Mars, golden hour lighting",
+  "size": "1920x1920"
+}
+```
+
+## Response
+
+```json
+{
+  "created": 1783300000,
+  "data": [
+    { "url": "https://cdn.varo.cloud/..." }
+  ]
+}
+```
+
+| Field | Description |
+|---|---|
+| `created` | Unix timestamp in seconds |
+| `data` | Array of generated images |
+| `data[].url` | Direct URL to download the image |
+
+## Errors
+
+| Status | Description |
+|---|---|
+| `400` | Unsupported model or invalid parameters |
+| `401` | Missing or invalid API key |
+| `402` | Insufficient credits |
+| `502` | Upstream provider error |

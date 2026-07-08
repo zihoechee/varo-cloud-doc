@@ -1,0 +1,29 @@
+---
+title: List Models
+description: GET /v1/models
+---
+
+Returns a list of all available models.
+
+**No authentication required.**
+
+## Request
+
+```bash
+curl https://api.varo.cloud/v1/models
+```
+
+## Response
+
+```json
+{
+  "object": "list",
+  "data": [
+    { "id": "seedance-2.0/text-to-video", "object": "model", "owned_by": "varo" },
+    { "id": "seedance-2.0/image-to-video", "object": "model", "owned_by": "varo" },
+    { "id": "seedream-5-0/text-to-image", "object": "model", "owned_by": "varo" }
+  ]
+}
+```
+
+Each `id` is the full model string to use in generation requests.

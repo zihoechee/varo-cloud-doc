@@ -1,0 +1,74 @@
+---
+title: Video Generation
+description: Generate videos from text or images
+---
+
+## Text-to-Video
+
+Generate a video from a text prompt.
+
+```bash
+curl -X POST https://api.varo.cloud/v1/videos/generations \
+  -H "Authorization: Bearer sk_live_YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "seedance-2.0/text-to-video",
+    "prompt": "A golden retriever running on a beach at sunset, cinematic",
+    "duration": 5,
+    "resolution": "1080p",
+    "ratio": "16:9"
+  }'
+```
+
+## Image-to-Video
+
+Animate a still image by providing an `image_url`.
+
+```bash
+curl -X POST https://api.varo.cloud/v1/videos/generations \
+  -H "Authorization: Bearer sk_live_YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "seedance-2.0/image-to-video",
+    "prompt": "The dog starts running toward the camera",
+    "image_url": "https://example.com/dog.jpg",
+    "duration": 5
+  }'
+```
+
+## Parameters
+
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `model` | string | required | Model slug + capability, e.g. `seedance-2.0/text-to-video` |
+| `prompt` | string | required | Text description of the video |
+| `duration` | integer | `5` | Duration in seconds |
+| `resolution` | string | `720p` | `480p`, `720p`, or `1080p` (model-dependent) |
+| `ratio` | string | `16:9` | Aspect ratio, e.g. `16:9`, `9:16`, `1:1` |
+| `image_url` | string | — | Source image URL for image-to-video |
+
+## Response
+
+```json
+{
+  "id": "task-abc123",
+  "object": "video.generation",
+  "status": "queued",
+  "model": "seedance-2.0/text-to-video",
+  "created_at": 1783300000000
+}
+```
+
+Poll `GET /v1/videos/generations/{id}` until `status` is `succeeded`. See [Async Tasks](/concepts/async-tasks) for details.
+
+## Choosing a Model
+
+| Model | Best for |
+|---|---|
+| `seedance-2.0` | Highest quality, up to 4K |
+| `seedance-2.0-fast` | Fast turnaround, lower cost |
+| `seedance-1.5-pro` | Cinematic with audio support |
+| `wan2.1-t2v` | Text-to-video, Alibaba model |
+| `kling-v3-pro` | Kling V3 Pro quality |
+
+See [Models](/models/video) for full details and pricing.

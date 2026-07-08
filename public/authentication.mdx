@@ -1,0 +1,61 @@
+---
+title: Authentication
+description: API key authentication for Varo Cloud
+---
+
+## API Keys
+
+All API requests must include a valid API key in the `Authorization` header:
+
+```
+Authorization: Bearer sk_live_YOUR_KEY
+```
+
+API keys are prefixed with `sk_live_`. They do not expire unless you revoke them.
+
+## Getting an API Key
+
+1. Sign in at [varo.cloud](https://varo.cloud)
+2. Go to **Dashboard → API Keys**
+3. Click **Create Key**, give it a name
+4. Copy the key — **it is only shown once**
+
+## Using Your Key
+
+<CodeGroup>
+```bash cURL
+curl https://api.varo.cloud/v1/models \
+  -H "Authorization: Bearer sk_live_YOUR_KEY"
+```
+
+```python Python
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.varo.cloud/v1",
+    api_key="sk_live_YOUR_KEY"
+)
+```
+
+```javascript JavaScript
+const headers = {
+  "Authorization": "Bearer sk_live_YOUR_KEY",
+  "Content-Type": "application/json"
+};
+```
+</CodeGroup>
+
+## Revoking a Key
+
+Go to **Dashboard → API Keys**, find the key, and click **Revoke**. Revoked keys stop working immediately.
+
+<Warning>
+Never commit API keys to source control. Use environment variables instead.
+</Warning>
+
+## Public Endpoints
+
+These endpoints do not require authentication:
+
+- `GET /v1/models` — list available models
+- `GET /healthz` — health check

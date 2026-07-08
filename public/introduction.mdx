@@ -1,0 +1,49 @@
+---
+title: Introduction
+description: The unified API for AI video and image generation
+---
+
+## What is Varo Cloud?
+
+Varo Cloud is a unified API platform for AI video and image generation. Access models from BytePlus, Alibaba, and more — through a single OpenAI-compatible API.
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Generate your first video in under 5 minutes
+  </Card>
+  <Card title="API Reference" icon="code" href="/api-reference/create-video">
+    Full endpoint documentation
+  </Card>
+  <Card title="Models" icon="cube" href="/models/overview">
+    Browse all supported models
+  </Card>
+  <Card title="OpenAI SDK" icon="plug" href="/guides/openai-sdk">
+    Use the OpenAI SDK with Varo
+  </Card>
+</CardGroup>
+
+## Why Varo?
+
+**One API, multiple providers.** Switch between BytePlus Seedance, Alibaba Wan2.1, Kling, and Seedream by changing a single `model` parameter — no provider-specific code needed.
+
+**OpenAI-compatible.** Use the OpenAI Python or JavaScript SDK with zero modification — just point `base_url` at Varo.
+
+**Persistent output URLs.** Generated videos and images are returned as direct download URLs, ready to use in your product.
+
+## Supported Models
+
+| Model | Type | Provider |
+|---|---|---|
+| `seedance-2.0` | Video | BytePlus |
+| `seedance-2.0-fast` | Video | BytePlus |
+| `seedance-1.5-pro` | Video | BytePlus |
+| `seedance-1.0-pro` | Video | BytePlus |
+| `seedance-2.0-mini` | Video | BytePlus |
+| `wan2.1-t2v` | Video | Alibaba DashScope |
+| `wan2.1-i2v` | Video | Alibaba DashScope |
+| `kling-v3-pro` | Video | Sandbase |
+| `seedream-5-0` | Image | BytePlus |
+| `seedream-4-5` | Image | BytePlus |
+| `seedream-4-0` | Image | BytePlus |
+
+Each model supports one or more capabilities: `text-to-video`, `image-to-video`, `text-to-image`, or `image-to-image`. Pass the capability as a suffix: `seedance-2.0/text-to-video`.
